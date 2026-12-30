@@ -1,0 +1,24 @@
+/* Styles for the temporary shell only. */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #20264a;
+  font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  line-height: 1.5;
+}
+.shell-header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px;
+  max-width: 1280px; margin: 0 auto; padding: 18px 24px;
+}
+.shell-brand { font-size: 1.35rem; font-weight: 750; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
+.shell-header .pm-search { flex: 1 1 260px; max-width: 520px; }
+.shell-nav { display: flex; gap: 20px; margin-left: auto; }
+.shell-nav a { color: inherit; text-decoration: none; padding: 8px 0; }
+.shell-nav a.active { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.shell-main { max-width: 1280px; margin: 0 auto; padding: 12px 24px 80px; }
+@media (max-width: 640px) {
+  .shell-header { padding: 14px 16px; }
+  .shell-header .pm-search { order: 3; flex-basis: 100%; max-width: none; }
+  .shell-main { padding: 8px 16px 64px; }
+}
