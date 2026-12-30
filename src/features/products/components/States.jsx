@@ -17,17 +17,3 @@ export function EmptyState({ title, children, action }) {
     </div>
   );
 }
-
-export function CardSkeletons({ count = 8 }) {
-  return (
-    <div className="pm-grid" role="status" aria-label="Loading products">
-      {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="pm-card" aria-hidden="true">
-          <div className="pm-card-image pm-skeleton" />
-          <div className="pm-skeleton pm-skeleton-line" />
-          <div className="pm-skeleton pm-skeleton-line pm-short" />
-        </div>
-      ))}
-    </div>
-  );
-}
