@@ -11,7 +11,6 @@ import { formatPrice, toneClass } from '../utils/format.js';
 export default function AdminProductsPage() {
   const location = useLocation();
   const [params, setParams] = useSearchParams();
-  // "find" rather than "q" so the shop's header search stays separate.
   const find = params.get('find') ?? '';
   const page = Math.max(1, Number.parseInt(params.get('page'), 10) || 1);
   const [toDelete, setToDelete] = useState(null);
@@ -83,7 +82,7 @@ export default function AdminProductsPage() {
                   <td>
                     <div className="pm-table-product">
                       <div className={`pm-thumb ${toneClass(product.category)}`}><ProductImage src={product.images[0]} alt="" /></div>
-                      <Link to={`/products/${product.id}`}>{product.name}</Link>
+                      <Link to={`/admin/products/${product.id}/edit`}>{product.name}</Link>
                     </div>
                   </td>
                   <td data-label="Category">{product.category?.name ?? 'None'}</td>
